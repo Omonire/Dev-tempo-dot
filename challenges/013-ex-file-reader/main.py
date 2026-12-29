@@ -1,28 +1,25 @@
 from pathlib import Path
 
 
-def read_file(file_path: Path) -> None:
-    """Print every line in a UTF-8 text file."""
+def read_file(path):
     try:
-        with file_path.open("r", encoding="utf-8") as file:
-            print(f"\n--- Contents of {file_path.name} ---")
-            for line in file:
-                print(line, end="")
-            print("\n--- End of file ---")
+        with open(path, "r", encoding="utf-8") as file:
+            contents = file.read()
+            print(contents)
 
     except FileNotFoundError:
-        print(f"Error: '{file_path.name}' was not found.")
+        print(f"Error: File not found: {path}")
+
     except PermissionError:
-        print(f"Error: permission denied while opening '{file_path.name}'.")
+        print(f"Error: Permission denied: {path}")
+
     except OSError as error:
-        print(f"Error: could not read '{file_path.name}': {error}")
+        print(f"Error reading file: {error}")
 
 
-def main() -> None:
-    # Keep the sample file beside this script, regardless of the
-    # directory from which the program is launched.
-    sample_file = Path(__file__).resolve().parent / "sample.txt"
-    read_file(sample_file)
+def main():
+    file_path = Path(__file__).parent / "sample.txt"
+    read_file(file_path)
 
 
 if __name__ == "__main__":
