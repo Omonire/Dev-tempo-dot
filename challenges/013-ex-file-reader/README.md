@@ -1,28 +1,38 @@
-013-EXTRA: FILE READER
+# 013 EXTRA — File Reader
 
-<badge>LEVEL-UP EXTRA CHALLENGE</badge>
+A small Python program that opens a text file in the project directory and prints all of its contents in the terminal.
 
-This is not a regular match. It's an additional programming challenge for anyone who wants to level up.
+## Requirements
 
-Your task:
+- Python 3.8 or newer
+- No third-party packages
 
-Write a small program that reads the contents of a file and displays them in the terminal.
+## Run the program
 
-Requirements:
+From the repository root:
 
-- Use your favourite programming language.
-- Open and read a file from your project directory.
-- Display the file contents.
-- Handle cases where the file cannot be opened.
-- Your program should read multiple lines, not just the first one.
+```bash
+python challenges/013-ex-file-reader/main.py
+```
 
-Submission:
-Create your solution inside:
+Or move into this directory and run:
 
-"challenges/013-ex-file-reader/"
+```bash
+cd challenges/013-ex-file-reader
+python main.py
+```
 
-Include your source code, a sample text file and a short README explaining how to run it.
+## Files
 
-Level-up objective: Understand file handling in your chosen language. Don't just generate code. Learn how opening, reading and handling files actually work.
+- `main.py` — opens and reads the sample file, then prints each line.
+- `sample.txt` — sample text containing multiple lines.
 
-This is an opportunity to practise beyond the regular matches.
+## How it works
+
+- `Path(__file__).resolve().parent` locates the directory containing this script, so the sample file can be found even when the command is run from elsewhere.
+- `open("r", encoding="utf-8")` opens the file in text read mode.
+- `for line in file` reads the file line by line until the end, rather than stopping after the first line.
+- `with` is a context manager: it closes the file automatically when the block finishes, including when an exception occurs.
+- The exception handlers report missing files, permission problems, and other operating-system file errors.
+
+To try the missing-file handler, temporarily rename or move `sample.txt`, run the program again, and then restore the filename.
